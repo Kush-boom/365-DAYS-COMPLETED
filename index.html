@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Divya ❤️ Kushagra</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=JetBrains+Mono&family=Sacramento&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:'Playfair Display',serif;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* Background */
+.bg-slideshow{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+}
+.bg-slideshow img{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:opacity 2.5s;
+}
+.bg-slideshow img.active{opacity:1}
+
+@media(min-width:768px){
+    .bg-slideshow img{object-fit:contain;background:#000}
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    z-index:-1;
+    transition:backdrop-filter 1.5s ease, background 0.3s ease;
+}
+
+/* music beat flash */
+.overlay.flash{
+    background:rgba(255,105,180,.35);
+}
+
+/* blur mode */
+.overlay.blur{
+    backdrop-filter:blur(6px);
+}
+
+/* Container */
+.container{
+    max-width:420px;
+    margin:20px auto;
+    padding:22px;
+    background:rgba(0,0,0,.55);
+    border-radius:22px;
+    box-shadow:0 0 45px rgba(255,105,180,.45);
+    text-align:center;
+}
+
+/* Text */
+h1{color:#ffb6c1}
+.sub{font-size:14px;color:#ffd1dc}
+
+.glow-name{
+    font-family:'Sacramento',cursive;
+    font-size:34px;
+    text-shadow:0 0 25px rgba(255,105,180,1);
+}
+
+.counter{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    color:#ffccd5;
+    margin:12px 0;
+}
+
+/* Photo */
+.main-photo{
+    width:85%;
+    max-width:300px;
+    height:380px;
+    margin:20px auto;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 0 40px rgba(255,182,193,.9);
+}
+.main-photo img{width:100%;height:100%;object-fit:cover}
+
+button{
+    width:90%;
+    margin:12px auto;
+    padding:16px;
+    border-radius:28px;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+    background:linear-gradient(135deg,#ff5fa2,#ff9ccf);
+    color:#2b1055;
+}
+
+/* Romantic paragraph */
+.letter{
+    font-family:'Sacramento',cursive;
+    font-size:26px;
+    line-height:2;
+    margin-top:30px;
+    opacity:0;
+    animation:fadeInSlow 4s forwards;
+}
+
+@keyframes fadeInSlow{to{opacity:1}}
+
+/* Glowing name in para */
+.name-glow{
+    color:#ffd1dc;
+    text-shadow:
+        0 0 10px rgba(255,182,193,.8),
+        0 0 25px rgba(255,105,180,1);
+    animation:namePulse 3s infinite;
+}
+
+@keyframes namePulse{
+    0%,100%{text-shadow:0 0 10px rgba(255,105,180,.6)}
+    50%{text-shadow:0 0 35px rgba(255,105,180,1)}
+}
+
+/* Falling */
+.petal,.heart{
+    position:fixed;
+    top:-10%;
+    animation:fall linear infinite;
+    z-index:1;
+}
+.petal{font-size:20px;opacity:.8}
+.heart{font-size:18px;opacity:.75}
+
+@keyframes fall{
+    to{transform:translateY(120vh) rotate(360deg)}
+}
+
+/* YES SCREEN */
+.yes-screen{
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle,#ff5fa2,#2b1055);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:999;
+    animation:fadeIn 1.2s forwards;
+}
+.yes-screen.fade-out{
+    animation:fadeOut 2s forwards;
+}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeOut{to{opacity:0}}
+
+.yes-text{
+    font-family:'Sacramento',cursive;
+    font-size:60px;
+    text-shadow:0 0 40px #fff;
+}
+/* 🌸 Main photo slow fade-in */
+.main-photo {
+    opacity: 0;
+    animation: photoFadeIn 3.5s ease forwards;
+}
+
+@keyframes photoFadeIn {
+    to {
+        opacity: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-slideshow">
+    <img src="divya.jpg.jpeg" class="active">
+    <img src="divya2.jpg.jpeg">
+    <img src="divya3.jpg.jpeg">
+    <img src="divya4.jpg.jpeg">
+    <img src="divya5.jpg.jpeg">
+    <img` src="divya6.jpg.jpeg">
+    <img src="divya7.jpg.jpeg">
+    <img src="divya8.jpg.jpeg">
+    <img src="divya9.jpg.jpeg">
+    <img src="divya10.jpg.jpeg">
+    <img src="divya11.jpg.jpeg">
+    <img src="divya12.jpg.jpeg">
+    <img src="divya13.jpg.jpeg">
+    <img src="divya14.jpg.jpeg">
+</div>
+<div class="overlay" id="overlay"></div>
+
+<audio id="music" loop>
+    <source src="song.mp3">
+</audio>
+
+<div class="container">
+    <h1>Happy One Year ❤️</h1>
+    <div class="glow-name">Divya</div>
+    <div class="sub">A love story written in code</div>
+    <div id="dayCounter" class="counter"></div>
+
+    <button onclick="revealLove()">Tap to see my heart 💌</button>
+
+    <div id="loveSection" style="display:none">
+        <div class="main-photo"><img src="main.jpg.jpeg"></div>
+        <button onclick="ringMoment()">Not Just Today… Not Just Now…<br>
+            Will You Be Forever With Me? 💍</button>
+    </div>
+
+    <div id="finalPara" style="display:none">
+        <div class="letter">
+            Forever doesn’t scare me,<br>
+            because it has your name in it —<br>
+            <span class="name-glow">Divya</span>.<br><br>
+
+             If forever has a meaning,<br>
+            it’s the quiet moments with you,<br>
+            the laughter after fights,<br>
+            the way your presence feels like peace.<br><br>
+
+            I don’t promise a perfect life,<br>
+            but I promise a real one —<br>
+            with my hand in yours,<br>
+            choosing you again and again.<br><br>
+
+            Not because I have to,<br>
+            but because I want to.<br><br>
+            <b>Forever — </b><br><br>
+
+            <b>I choose you.</b> ❤️
+        </div>
+    </div>
+</div>
+
+<script>
+/* Background slideshow */
+let i=0;
+const imgs=document.querySelectorAll('.bg-slideshow img');
+setInterval(()=>{
+    imgs[i].classList.remove('active');
+    i=(i+1)%imgs.length;
+    imgs[i].classList.add('active');
+},5000);
+
+/* Day counter */
+const start=new Date("2025-01-06");
+document.getElementById("dayCounter").innerText=
+`We’ve been together for ${Math.floor((new Date()-start)/(1000*60*60*24))} days ❤️`;
+
+/* Petals on load */
+for(let i=0;i<10;i++){
+    let p=document.createElement('div');
+    p.className='petal';
+    p.innerText='🌹';
+    p.style.left=Math.random()*100+'vw';
+    p.style.animationDuration=(12+Math.random()*6)+'s';
+    document.body.appendChild(p);
+}
+
+let heartInterval;
+let audioCtx, analyser, dataArray;
+
+/* First button */
+function revealLove(){
+    document.getElementById("loveSection").style.display="block";
+    const music=document.getElementById("music");
+    music.play();
+
+    /* audio analyser for beat flash */
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    analyser=audioCtx.createAnalyser();
+    analyser.fftSize=256;
+    const src=audioCtx.createMediaElementSource(music);
+    src.connect(analyser);
+    analyser.connect(audioCtx.destination);
+    dataArray=new Uint8Array(analyser.frequencyBinCount);
+
+    requestAnimationFrame(beatFlash);
+
+    heartInterval=setInterval(spawnHeart,1200);
+}
+
+/* Beat synced flash */
+function beatFlash(){
+    analyser.getByteFrequencyData(dataArray);
+    let avg=dataArray.reduce((a,b)=>a+b,0)/dataArray.length;
+    const overlay=document.getElementById("overlay");
+
+    if(avg>110){
+        overlay.classList.add("flash");
+        setTimeout(()=>overlay.classList.remove("flash"),150);
+    }
+    requestAnimationFrame(beatFlash);
+}
+
+/* Hearts */
+function spawnHeart(){
+    let h=document.createElement('div');
+    h.className='heart';
+    h.innerText='❤️';
+    h.style.left=Math.random()*100+'vw';
+    h.style.animationDuration=(10+Math.random()*6)+'s';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),16000);
+}
+
+/* Ring moment */
+function ringMoment(){
+    const yes=document.createElement('div');
+    yes.className='yes-screen';
+    yes.innerHTML=`<div class="yes-text">SHE SAID YES 💖</div>`;
+    document.body.appendChild(yes);
+
+    /* auto fade after 5 seconds */
+    setTimeout(()=>{
+        yes.classList.add('fade-out');
+        setTimeout(()=>{
+            yes.remove();
+            showFinalEnding();
+        },2000);
+    },5000);
+}
+
+/* Final ending */
+function showFinalEnding(){
+    document.getElementById("finalPara").style.display="block";
+    document.getElementById("overlay").classList.add("blur");
+
+    setInterval(()=>{
+        let h=document.createElement('div');
+        h.className='heart';
+        h.innerText='❤️';
+        h.style.left=Math.random()*100+'vw';
+        h.style.animationDuration='18s';
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),20000);
+    },400);
+}
+</script>
+
+</body>
+</html>
